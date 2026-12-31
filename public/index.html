@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de Caja: cuánto entró, cuánto salió y cuánto te queda</title>
+  <meta name="description" content="Pasás tu planilla de Excel o Google Sheets, aunque esté desordenada, y te dice cuánto entró, cuánto salió y cuánto te queda. Gratis y sin subir tus datos.">
+  <link rel="canonical" href="https://caja.pedromramon.com/">
+  <meta name="theme-color" content="#d5e8dc">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://caja.pedromramon.com/">
+  <meta property="og:title" content="Panel de Caja">
+  <meta property="og:description" content="Pasás tu planilla desordenada y te dice cuánto entró, cuánto salió y cuánto te queda.">
+  <meta property="og:image" content="https://caja.pedromramon.com/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1 id="titulo">Pasame tu planilla y te digo cuánto te queda</h1>
+
+    <section class="hoja" id="hoja" aria-labelledby="titulo">
+      <p class="archivo" id="archivo" hidden></p>
+      <dl class="cuenta" id="cuenta" aria-live="polite">
+        <div class="fila" id="fila-inicial" hidden><dt>Ya tenías</dt><dd id="inicial"></dd></div>
+        <div class="fila entra"><dt>Entró</dt><dd id="entro"><span class="hueco"></span></dd></div>
+        <div class="fila sale"><dt>Salió</dt><dd id="salio"><span class="hueco"></span></dd></div>
+        <div class="fila queda"><dt id="queda-rotulo">Te queda</dt><dd id="queda"><span class="hueco"></span></dd></div>
+      </dl>
+
+      <div class="pedir" id="pedir">
+        <input type="file" id="elegir" class="oculto" accept=".xlsx,.xls,.xlsm,.xlsb,.ods,.csv,.tsv,.txt">
+        <label for="elegir" class="boton">Elegir planilla</label>
+        <button type="button" class="enlace" id="ejemplo">Probar con un ejemplo</button>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+
+    <p class="nota" id="nota">Excel, CSV o LibreOffice. Si usás Google Sheets, bajala desde Archivo, Descargar. También podés arrastrarla o pegar las celdas acá. Se lee en tu dispositivo y no se sube a ningún lado.</p>
+
+    <div id="detalle" hidden>
+      <section class="dudas" id="dudas" aria-labelledby="dudas-titulo" hidden>
+        <h2 id="dudas-titulo"></h2>
+        <ul id="dudas-lista"></ul>
+      </section>
+
+      <section class="lectura" aria-labelledby="lectura-titulo">
+        <h2 id="lectura-titulo">Cómo la leí</h2>
+        <p id="lectura"></p>
+        <ul class="avisos" id="avisos"></ul>
+        <fieldset id="hojas" hidden><legend>Hojas que sumo</legend><div id="hojas-lista"></div></fieldset>
+        <button type="button" class="enlace" id="girar">Está al revés: cambiar entradas por salidas</button>
+      </section>
+
+      <details id="ver-ignorados"><summary id="ignorados-titulo"></summary><div id="ignorados"></div></details>
+      <details id="ver-todos"><summary id="todos-titulo"></summary><div id="todos"></div></details>
+
+      <div class="acciones">
+        <button type="button" class="boton" id="bajar">Bajar la planilla ordenada</button>
+        <button type="button" class="enlace" id="otra">Probar con otra</button>
+      </div>
+    </div>
+
+    <section class="servicio">
+      <h2>¿Querés que quede ordenada para siempre?</h2>
+      <p>En Planillas Rescue agarro tu planilla y te la devuelvo con la carga simple, las fórmulas sanas y este panel adentro.</p>
+      <a class="boton claro" href="https://wa.me/5492617624783?text=Hola%20Pedro%2C%20prob%C3%A9%20el%20Panel%20de%20Caja%20y%20quiero%20ordenar%20mi%20planilla." target="_blank" rel="noopener">Contame por WhatsApp</a>
+    </section>
+  </main>
+  <footer>
+    <p>Panel de Caja, de <a href="https://pedromramon.com">Pedro M. Ramón</a> y <a href="https://pmr-studio.com">PMR Studio</a>. <a href="https://github.com/piterramon33/panel-de-caja">Código en GitHub</a>.</p>
+  </footer>
+  <noscript><p class="nota">Para leer la planilla en tu dispositivo hace falta tener JavaScript activado.</p></noscript>
+</body>
+</html>

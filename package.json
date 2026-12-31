@@ -1,0 +1,11 @@
+{
+  "name": "panel-de-caja",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pasás tu planilla desordenada y te dice cuánto entró, cuánto salió y cuánto te queda.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "python -m http.server 8090 --directory public"
+  }
+}
