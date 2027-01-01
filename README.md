@@ -55,7 +55,7 @@ public/js/ejemplo.js  planilla inventada de muestra
 test/                 pruebas con totales sacados a mano
 ```
 
-Para publicarla se sube el contenido de `public/`.
+caja.pedromramon.com se actualiza solo con cada `git push` a `main`. El `.htaccess` de la raíz deja a la vista solo `public/`. En otro hosting alcanza con subir el contenido de esa carpeta.
 
 ## Licencia
 
