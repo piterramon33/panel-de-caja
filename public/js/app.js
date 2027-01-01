@@ -152,6 +152,7 @@ function pintarLectura(r) {
 
   const av = [];
   const tiene = (a) => act.some((h) => h.avisos.includes(a));
+  if (tiene('cortada')) av.push('La hoja es demasiado grande y no la leí entera, así que este número está incompleto. Partila en hojas más chicas.');
   if (tiene('sin-titulos')) av.push('Las columnas no tienen título, así que deduje cuál es cuál. Revisá los renglones antes de confiar en el número.');
   if (tiene('debe-haber') && !estado.girar) av.push('Tomé Debe como lo que entra y Haber como lo que sale, como en un libro de caja. Si en tu planilla es al revés, cambialo acá abajo.');
   if (tiene('girado-por-saldo')) av.push('Me guié por tu columna de saldo para saber qué suma y qué resta.');
@@ -280,3 +281,5 @@ addEventListener('paste', (e) => {
 });
 
 pintar();
+// caja.pedromramon.com/#ejemplo abre directo con la planilla de muestra.
+if (location.hash === '#ejemplo') $('ejemplo').click();

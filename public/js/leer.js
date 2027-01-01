@@ -46,21 +46,33 @@ function decodificar(bytes) {
 const dd = (n) => String(n).padStart(2, '0');
 const OTRA = /USD|U\$S|US\$|€|EUR|R\$|BRL/i;
 
+const TOPE_FILAS = 50000;
+const TOPE_COLUMNAS = 60;
+
 export function hojasDeLibro(XLSX, libro) {
   return libro.SheetNames.map((nombre, k) => {
     const h = libro.Sheets[nombre];
     const filas = [];
+    let cortada = false;
     if (h && h['!ref']) {
       const r = XLSX.utils.decode_range(h['!ref']);
       // Las filas se numeran como en Excel, aunque la hoja arranque más abajo.
-      const finF = Math.min(r.e.r, 20000), finC = Math.min(r.e.c, 60);
+      const finF = Math.min(r.e.r, TOPE_FILAS - 1), finC = Math.min(r.e.c, TOPE_COLUMNAS - 1);
+      // El rango suele ser más grande que los datos: solo importa si quedó algo escrito afuera.
+      if (finF < r.e.r || finC < r.e.c) {
+        cortada = Object.keys(h).some((k) => {
+          if (k[0] === '!' || !celda(XLSX, h[k])) return false;
+          const d = XLSX.utils.decode_cell(k);
+          return d.r > finF || d.c > finC;
+        });
+      }
       for (let i = 0; i <= finF; i++) {
         const fila = [];
         for (let c = 0; c <= finC; c++) fila.push(celda(XLSX, h[XLSX.utils.encode_cell({ r: i, c })]));
         filas.push(fila);
       }
     }
-    return { nombre, oculta: Boolean(libro.Workbook?.Sheets?.[k]?.Hidden), filas };
+    return { nombre, oculta: Boolean(libro.Workbook?.Sheets?.[k]?.Hidden), cortada, filas };
   });
 }
 

@@ -297,6 +297,7 @@ export function leerHoja(hoja, indice = 0) {
     columnas: { entra: new Set(), sale: new Set(), monto: new Set() },
     avisos: new Set(), activa: !hoja.oculta && !HOJA_APARTE.test(norm(hoja.nombre)),
   };
+  if (hoja.cortada) out.avisos.add('cortada');
   if (!filas.length) return cerrar(out);
 
   let cabezas = [];
@@ -328,8 +329,8 @@ export function leerHoja(hoja, indice = 0) {
     for (let i = 0; i < cabezas[0]; i++) buscarInicial(filas[i], i);
   }
 
-  let titulosPrevios = [];
-  let ancho = anchoDe(filas);
+  const acumulado = new Map();
+  const ancho = anchoDe(filas);
   for (const tr of tramos) {
     const cab = tr.h >= 0 ? [...filas[tr.h]] : [];
     if (!tr.cols) tr.cols = rolesDeColumnas(cab, tr);
@@ -390,6 +391,8 @@ export function leerHoja(hoja, indice = 0) {
     return cols;
   }
 
+  function inicialAntes() { return out.iniciales[0]?.v || 0; }
+
   function titularEn(cab, de, a) { cab[a] = cab[de]; cab[de] = null; }
 
   function leerTramo(tr, bloques, cab) {
@@ -407,6 +410,8 @@ export function leerHoja(hoja, indice = 0) {
         p.neg = neg; p.pos = pos; p.suma = 0; p.parcial = 0; p.n = 0; p.inicial = 0;
         const nombre = cab[p.c] ? String(cab[p.c].v).trim() : `columna ${letra(p.c)}`;
         p.nombre = nombre;
+        // Lo que ya sumó una columna con el mismo título más arriba (encabezado repetido).
+        p.previo = acumulado.get(norm(nombre)) || 0;
       }
       b.fechaAct = null;
       b.saldos = [];
@@ -441,7 +446,10 @@ export function leerHoja(hoja, indice = 0) {
 
     for (const b of bloques) {
       orientarPorSaldo(b);
-      for (const p of b.plata) if (p.n) out.columnas[p.dir ?? 'monto'].add(p.nombre);
+      for (const p of b.plata) {
+        if (p.n) out.columnas[p.dir ?? 'monto'].add(p.nombre);
+        acumulado.set(norm(p.nombre), p.previo + p.suma);
+      }
     }
   }
 
@@ -475,7 +483,10 @@ export function leerHoja(hoja, indice = 0) {
         out.ignorados.push({ ...base, motivo: 'total' });
         if (m.tipo === 'ok' && p.dir && rotulos.some((t) => /^(sub ?)?total/.test(t)) && p.n > 1) {
           const cerca = (x) => Math.abs(Math.abs(m.v) - Math.abs(x)) < 1;
-          if (![p.suma, p.parcial, p.suma + p.inicial, p.parcial + p.inicial].some(cerca)) out.totalesMal.push({ fila: i + 1, dice: Math.abs(m.v), da: Math.abs(p.suma), columna: p.nombre });
+          const todo = p.previo + p.suma;
+          if (![p.suma, p.parcial, p.suma + p.inicial, p.parcial + p.inicial, todo, todo + p.inicial, todo + inicialAntes()].some(cerca)) {
+            out.totalesMal.push({ fila: i + 1, dice: Math.abs(m.v), da: Math.abs(todo), columna: p.nombre });
+          }
         }
         p.parcial = 0;
         continue;

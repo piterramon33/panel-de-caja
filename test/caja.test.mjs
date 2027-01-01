@@ -381,6 +381,17 @@ test('la planilla de ejemplo da la cuenta hecha a mano', async () => {
   assert.equal(r.hojas[0].totalesMal.length, 1);
 });
 
+test('avisa si una hoja no entra completa', () => {
+  const hoja = (fila) => {
+    const h = XLSX.utils.aoa_to_sheet([['Detalle', 'Ingreso', 'Egreso'], ['Venta', 10, null]]);
+    if (fila) h[`B${fila}`] = { t: 'n', v: 5 };
+    h['!ref'] = 'A1:C60000';
+    return leerPlanilla(hojasDeLibro(XLSX, { SheetNames: ['a'], Sheets: { a: h } }))[0];
+  };
+  assert.deepEqual(hoja(null).avisos, []);
+  assert.deepEqual(hoja(55000).avisos, ['cortada']);
+});
+
 test('CSV en Windows-1252, formatos no admitidos y archivos sin plata', async () => {
   const bytes = Uint8Array.from('Descripción;Ingreso;Egreso\nCafé;1.500;\n', (c) => c.charCodeAt(0));
   const f = (name, b) => ({ name, size: b.length, arrayBuffer: async () => b.buffer });

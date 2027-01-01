@@ -19,4 +19,4 @@ Fecha;Detalle;Entró;Salió;Estado
 6/3;Venta a un turista;USD 40;;
 7/3/2026;ventas;203.750;;
 ;;;;
-;TOTAL;589.900;259.200,50;`;
+;TOTAL;589.900;255.700,50;`;
