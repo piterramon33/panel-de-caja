@@ -151,6 +151,7 @@ summary { padding: .9rem 0; font-size: 1.1rem; font-weight: 600; cursor: pointer
 
 .servicio { margin-top: 2.5rem; padding: 1.5rem clamp(1rem, 4vw, 2rem); background: var(--tinta); color: var(--papel); border-radius: 4px; }
 .servicio p { margin-bottom: 1.1rem; max-width: 52ch; }
+.servicio .nota { margin: .9rem 0 0; color: #b9d3c4; }
 .boton.claro { background: var(--fluo); color: var(--tinta); }
 .boton.claro:hover { background: #fff0a3; }
 .servicio :focus-visible { outline-color: var(--papel); }

@@ -1,9 +1,10 @@
 import { leerPlanilla, hacerCuenta, pesos } from './caja.js';
 import { hojasDeArchivo, filasDeTexto } from './leer.js';
 import { EJEMPLO } from './ejemplo.js';
+import { enlaceWhatsApp } from './mensaje.js';
 
 const $ = (id) => document.getElementById(id);
-const vacio = { hojas: null, nombre: '', corr: {}, girar: false };
+const vacio = { hojas: null, nombre: '', corr: {}, girar: false, ejemplo: false };
 let estado = { ...vacio };
 let turno = 0;
 
@@ -39,7 +40,7 @@ const ERRORES = {
   nada: 'No encontré importes en esa planilla. Fijate que haya una columna con la plata y otra que diga qué es cada cosa.',
 };
 
-async function abrir(nombre, obtener) {
+async function abrir(nombre, obtener, ejemplo = false) {
   const mio = ++turno;
   $('error').hidden = true;
   $('hoja').setAttribute('aria-busy', 'true');
@@ -47,7 +48,7 @@ async function abrir(nombre, obtener) {
     const hojas = leerPlanilla(await obtener());
     if (mio !== turno) return;
     if (!hojas.some((h) => h.movimientos.length)) throw new Error('nada');
-    estado = { hojas, nombre, corr: {}, girar: false };
+    estado = { hojas, nombre, corr: {}, girar: false, ejemplo };
     $('ver-todos').open = false;
     $('ver-ignorados').open = false;
     pintar();
@@ -74,6 +75,9 @@ const donde = (m) => {
 
 function pintar() {
   const hay = Boolean(estado.hojas);
+  const resumir = hay && !estado.ejemplo && estado.hojas.some((h) => h.activa);
+  $('whatsapp').href = enlaceWhatsApp(resumir ? estado.hojas : null);
+  $('whatsapp-nota').hidden = !resumir;
   $('detalle').hidden = !hay;
   $('nota').hidden = hay;
   $('pedir').hidden = hay;
@@ -250,7 +254,7 @@ async function bajar() {
 const abrirArchivo = (f) => f && abrir(f.name, () => hojasDeArchivo(f, traerXLSX));
 
 $('elegir').addEventListener('change', (e) => abrirArchivo(e.target.files[0]));
-$('ejemplo').addEventListener('click', () => abrir('Ejemplo: Almacén La Esquina, marzo', async () => [{ nombre: 'Marzo', filas: filasDeTexto(EJEMPLO) }]));
+$('ejemplo').addEventListener('click', () => abrir('Ejemplo: Almacén La Esquina, marzo', async () => [{ nombre: 'Marzo', filas: filasDeTexto(EJEMPLO) }], true));
 $('otra').addEventListener('click', () => {
   turno++;
   estado = { ...vacio };

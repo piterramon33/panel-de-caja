@@ -30,6 +30,8 @@ Es la puerta de entrada a Planillas Rescue, el servicio de [PMR Studio](https://
 
 La planilla se lee en el navegador. No hay servidor, cuentas ni estadísticas, y la política de seguridad del sitio (`connect-src 'none'`) le impide a la página mandar datos afuera.
 
+El botón de WhatsApp abre un mensaje ya escrito con cantidades (hojas, renglones, dudas, totales que no cierran). No incluye importes, detalles ni nombres, y solo sale si la persona toca el botón.
+
 ## Límites
 
 - No convierte monedas: los dólares quedan aparte.
@@ -50,6 +52,7 @@ npm test     # Node 22 o más nuevo
 ```
 public/js/caja.js     lee las hojas y hace la cuenta (sin pantalla ni red)
 public/js/leer.js     pasa archivos y texto pegado a celdas
+public/js/mensaje.js  el mensaje de WhatsApp, solo con cantidades
 public/js/app.js      la pantalla
 public/js/ejemplo.js  planilla inventada de muestra
 test/                 pruebas con totales sacados a mano
