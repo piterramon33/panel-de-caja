@@ -17,6 +17,10 @@ Es la puerta de entrada a Planillas Rescue, el servicio de [PMR Studio](https://
 - **Formas de llevar la caja:** dos columnas (Ingreso y Egreso), una sola con signo, una columna de tipo, secciones una debajo de la otra, tablas una al lado de la otra, una hoja para ventas y otra para gastos, ventas por medio de pago, extractos con saldo.
 - **El desorden de siempre:** títulos arriba, filas vacías, encabezados repetidos, fechas que se escriben una sola vez por día.
 
+## En qué se fue la plata
+
+Agrupa las salidas por rubro (alquiler, mercadería, sueldos, impuestos y otros) según las palabras del detalle. Si un renglón no dice nada conocido, o nombra dos rubros, queda en «Sin clasificar». Cada rubro se abre para ver qué renglones tiene.
+
 ## Qué hace para no darte un número equivocado
 
 - No suma totales, subtotales ni la columna de saldo.
@@ -52,6 +56,7 @@ npm test     # Node 22 o más nuevo
 ```
 public/js/caja.js     lee las hojas y hace la cuenta (sin pantalla ni red)
 public/js/leer.js     pasa archivos y texto pegado a celdas
+public/js/gastos.js   agrupa las salidas por rubro
 public/js/mensaje.js  el mensaje de WhatsApp, solo con cantidades
 public/js/app.js      la pantalla
 public/js/ejemplo.js  planilla inventada de muestra

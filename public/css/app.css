@@ -135,6 +135,15 @@ input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--tinta)
 #detalle details { margin-bottom: 0; border-top: 1px solid #a5c4b3; }
 #detalle details + .acciones { border-top: 1px solid #a5c4b3; padding-top: 1.5rem; }
 summary { padding: .9rem 0; font-size: 1.1rem; font-weight: 600; cursor: pointer; }
+#gastos { padding-bottom: 1rem; }
+#gastos details { border-color: var(--raya); }
+#gastos summary { display: flex; align-items: center; gap: .2rem 1rem; padding: .6rem 0; font-size: 1rem; list-style: none; }
+#gastos summary::-webkit-details-marker { display: none; }
+#gastos .rubro { flex: 1; min-width: 0; text-decoration: underline; text-decoration-color: #7fa391; text-underline-offset: .2em; }
+#gastos small { display: block; font-size: .95rem; font-weight: 400; color: var(--suave); }
+#gastos summary small { display: inline-block; width: 100%; }
+#gastos .plata { white-space: nowrap; }
+#gastos .lineas { padding: 0 0 .6rem 1rem; }
 .lineas { padding-bottom: 1rem; }
 .lineas h3 { margin: .6rem 0 .1rem; font-size: 1rem; font-weight: 600; }
 .lineas li { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; padding: .5rem 0; border-top: 1px solid var(--raya); }

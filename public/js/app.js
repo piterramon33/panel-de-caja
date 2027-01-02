@@ -2,6 +2,7 @@ import { leerPlanilla, hacerCuenta, pesos } from './caja.js';
 import { hojasDeArchivo, filasDeTexto } from './leer.js';
 import { EJEMPLO } from './ejemplo.js';
 import { enlaceWhatsApp } from './mensaje.js';
+import { agruparGastos, SIN_CLASIFICAR } from './gastos.js';
 
 const $ = (id) => document.getElementById(id);
 const vacio = { hojas: null, nombre: '', corr: {}, girar: false, ejemplo: false };
@@ -49,6 +50,7 @@ async function abrir(nombre, obtener, ejemplo = false) {
     if (mio !== turno) return;
     if (!hojas.some((h) => h.movimientos.length)) throw new Error('nada');
     estado = { hojas, nombre, corr: {}, girar: false, ejemplo };
+    $('ver-gastos').open = false;
     $('ver-todos').open = false;
     $('ver-ignorados').open = false;
     pintar();
@@ -105,6 +107,7 @@ function pintar() {
 
   pintarDudas(r);
   pintarLectura(r);
+  pintarGastos(r);
   pintarIgnorados();
   pintarTodos(r);
 }
@@ -174,6 +177,22 @@ function pintarLectura(r) {
   $('hojas-lista').replaceChildren(...(varias ? estado.hojas.map((h) => crear('label', {},
     crear('input', { type: 'checkbox', checked: h.activa, onchange: (ev) => { h.activa = ev.target.checked; pintar(); } }), h.nombre)) : []));
   $('girar').textContent = estado.girar ? 'Volver a como estaba' : 'Está al revés: cambiar entradas por salidas';
+}
+
+function pintarGastos(r) {
+  const g = agruparGastos(r.contados);
+  // Si no se reconoció ningún rubro, la sección no diría nada.
+  $('ver-gastos').hidden = !g.some((x) => x.rubro !== SIN_CLASIFICAR);
+  const abiertos = new Set([...$('gastos').querySelectorAll('details[open]')].map((d) => d.dataset.rubro));
+  $('gastos').replaceChildren(...g.map((x) => {
+    const parte = x.parte < 0.01 ? 'menos del 1%' : `${Math.round(x.parte * 100)}%`;
+    return crear('details', { 'data-rubro': x.rubro, open: abiertos.has(x.rubro) },
+      crear('summary', {}, crear('span', { class: 'rubro' }, x.rubro, crear('small', {}, `${parte}, ${cuantos(x.renglones.length, 'renglón', 'renglones')}`)),
+        crear('span', { class: 'plata' }, pesos(x.suma))),
+      crear('ul', { class: 'lineas' }, ...x.renglones.slice(0, 50).map((m) => crear('li', {},
+        crear('div', { class: 'que' }, m.desc, crear('small', {}, donde(m))), crear('span', { class: 'plata' }, pesos(m.monto)))),
+        x.renglones.length > 50 ? crear('li', {}, `Se ven los 50 más grandes de ${x.renglones.length}.`) : null));
+  }));
 }
 
 const MOTIVOS = [
